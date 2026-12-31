@@ -1,0 +1,2 @@
+# Fake password in a unit-test fixture (UserManagementPanel create-user test), never a real credential; D-UAA-COPY follow-up, MODC-1.
+src/UserManagementPanel/UserManagementPanel.test.tsx:hardcoded-password-assignment:113
