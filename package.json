@@ -1,6 +1,6 @@
 {
   "name": "@dloizides/ui-access-admin",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Brand-agnostic React Native (RN-web) user & access administration UI — scoped capability links (mint / copy / share / revoke, always with an expiry) and subject-to-account linking. Speaks in neutral subjects, takes its API calls by injection.",
   "keywords": [
     "react",
