@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { StyleSheet } from 'react-native';
+
 import { CellText, type DataTableColumn } from '@dloizides/ui-tables';
 
 import { MarkedCell } from './MarkedCell';
@@ -14,6 +16,7 @@ const ROLE_MIN_WIDTH = 160;
 const STATUS_MIN_WIDTH = 66;
 const EMAIL_WEIGHT = 2;
 const NAME_WEIGHT = 1.2;
+const styles = StyleSheet.create({ email: { overflowWrap: 'anywhere', wordBreak: 'break-word' } as object });
 
 type ColumnInputs<T extends AdminUserRow> = Pick<UsersTableProps<T>, 'labels' | 'roleLabel' | 'roleEdit' | 'extraColumns' | 'cellMarks' | 'testID'> & { primaryRole: (user: T) => string };
 
@@ -31,7 +34,7 @@ function roleCell<T extends AdminUserRow>(user: T, inputs: ColumnInputs<T>): Rea
 export function buildUsersColumns<T extends AdminUserRow>(inputs: ColumnInputs<T>): ReadonlyArray<DataTableColumn<T>> {
   const { labels, testID } = inputs;
   return [
-    { key: 'email', header: labels.email, weight: EMAIL_WEIGHT, minWidth: EMAIL_MIN_WIDTH, render: (user) => <MarkedCell marks={inputs.cellMarks?.identity?.(user)}><CellText>{user.email}</CellText></MarkedCell> },
+    { key: 'email', header: labels.email, weight: EMAIL_WEIGHT, minWidth: EMAIL_MIN_WIDTH, render: (user) => <MarkedCell marks={inputs.cellMarks?.identity?.(user)}><CellText style={styles.email}>{user.email}</CellText></MarkedCell> },
     { key: 'name', header: labels.name, weight: NAME_WEIGHT, minWidth: NAME_MIN_WIDTH, render: (user) => <CellText>{user.displayName}</CellText> },
     { key: 'role', header: labels.role, minWidth: ROLE_MIN_WIDTH, render: (user) => roleCell(user, inputs) },
     { key: 'status', header: labels.status, minWidth: STATUS_MIN_WIDTH, render: (user) => <UserStatusBadge active={user.active} activeLabel={labels.active} disabledLabel={labels.disabled} hint={labels.statusHint} testID={`${testID}-status-${user.id}`} /> },
